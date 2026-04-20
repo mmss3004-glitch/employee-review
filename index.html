@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employee Review</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:#f8fafc;min-height:100vh;padding:2rem 1rem}
+.wrap{max-width:660px;margin:0 auto}
+.lang-bar{display:flex;gap:6px;justify-content:center;margin-bottom:2rem;background:#fff;padding:6px;border-radius:14px;border:1px solid #e2e8f0;width:fit-content;margin-left:auto;margin-right:auto}
+.lang-btn{padding:7px 18px;border-radius:10px;border:none;background:transparent;color:#64748b;font-size:13px;font-weight:600;cursor:pointer;transition:all 0.15s;font-family:'Inter',sans-serif}
+.lang-btn:hover{background:#f0f9ff;color:#0ea5e9}
+.lang-btn.active{background:#0ea5e9;color:#fff;box-shadow:0 2px 8px rgba(14,165,233,0.3)}
+.header{text-align:center;padding:2.5rem 2rem;background:#fff;border-radius:20px;border:1px solid #e2e8f0;margin-bottom:1.5rem;position:relative;overflow:hidden}
+.header::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#0ea5e9,#38bdf8,#7dd3fc)}
+.header-icon{width:52px;height:52px;background:#f0f9ff;border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem}
+.header h1{font-size:22px;font-weight:700;color:#0f172a;margin-bottom:6px}
+.header p{font-size:13px;color:#64748b;line-height:1.7;max-width:420px;margin:0 auto}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;padding:4px 12px;border-radius:20px;background:#f0f9ff;color:#0284c7;margin-top:10px;font-weight:600;border:1px solid #bae6fd}
+.progress-wrap{margin-bottom:1.5rem}
+.progress-top{display:flex;justify-content:space-between;font-size:12px;color:#94a3b8;margin-bottom:6px;font-weight:500}
+.progress-bar{height:6px;background:#e2e8f0;border-radius:3px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,#0ea5e9,#38bdf8);border-radius:3px;transition:width 0.4s;width:0%}
+.info-section{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:1.5rem;margin-bottom:1rem}
+.info-section-title{font-size:11px;font-weight:700;color:#94a3b8;letter-spacing:0.8px;margin-bottom:14px;text-transform:uppercase}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.info-grid{grid-template-columns:1fr}}
+.field-label{font-size:12px;font-weight:600;color:#475569;margin-bottom:5px;display:block}
+.field-input{width:100%;padding:10px 13px;border:1.5px solid #e2e8f0;border-radius:10px;font-size:14px;color:#0f172a;background:#f8fafc;font-family:'Inter',sans-serif;transition:all 0.15s}
+.field-input:focus{outline:none;border-color:#0ea5e9;background:#fff;box-shadow:0 0 0 3px rgba(14,165,233,0.1)}
+.section{background:#fff;border:1.5px solid #e2e8f0;border-radius:16px;padding:1.5rem;margin-bottom:1rem;transition:border-color 0.2s,background 0.2s}
+.section.done{border-color:#bae6fd;background:#fefeff}
+.section-header{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.section-num{width:28px;height:28px;border-radius:8px;background:#f1f5f9;color:#64748b;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.2s}
+.section-num.done-num{background:#0ea5e9;color:#fff}
+.section-title{font-size:15px;font-weight:600;color:#0f172a}
+.section-desc{font-size:12px;color:#94a3b8;margin-bottom:14px;line-height:1.6;padding-right:38px}
+.scale-wrap{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px}
+.scale-btn{width:36px;height:36px;border-radius:9px;border:1.5px solid #e2e8f0;background:#f8fafc;color:#64748b;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.12s;font-family:'Inter',sans-serif}
+.scale-btn:hover{border-color:#7dd3fc;background:#f0f9ff;color:#0ea5e9}
+.scale-btn.sel{background:#0ea5e9;border-color:#0ea5e9;color:#fff;box-shadow:0 2px 8px rgba(14,165,233,0.35)}
+.scale-ends{display:flex;justify-content:space-between;font-size:11px;color:#cbd5e1;font-weight:500}
+.optional-section{background:#fff;border:1.5px solid #e2e8f0;border-radius:16px;padding:1.5rem;margin-bottom:1rem}
+.opt-header{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.opt-badge{font-size:10px;font-weight:700;padding:2px 9px;border-radius:6px;background:#f0fdf4;color:#15803d;border:1px solid #bbf7d0;letter-spacing:0.3px}
+.opt-title{font-size:15px;font-weight:600;color:#0f172a}
+.opt-sub{font-size:12px;color:#94a3b8;margin-bottom:16px;line-height:1.6}
+.q-group{margin-bottom:14px}
+.q-group:last-child{margin-bottom:0}
+.q-label{font-size:13px;font-weight:600;color:#475569;margin-bottom:6px;display:block}
+.q-textarea{width:100%;padding:10px 13px;border:1.5px solid #e2e8f0;border-radius:10px;font-size:13px;color:#0f172a;background:#f8fafc;font-family:'Inter',sans-serif;resize:vertical;min-height:76px;line-height:1.6;transition:all 0.15s}
+.q-textarea:focus{outline:none;border-color:#0ea5e9;background:#fff;box-shadow:0 0 0 3px rgba(14,165,233,0.1)}
+.submit-btn{width:100%;padding:14px;background:#0ea5e9;color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;margin-top:1.5rem;transition:all 0.15s;display:flex;align-items:center;justify-content:center;gap:8px;font-family:'Inter',sans-serif}
+.submit-btn:hover:not(:disabled){background:#0284c7;box-shadow:0 4px 14px rgba(14,165,233,0.4)}
+.submit-btn:disabled{background:#e2e8f0;color:#94a3b8;cursor:default}
+.spinner{width:18px;height:18px;border:2px solid rgba(255,255,255,0.4);border-top-color:#fff;border-radius:50%;animation:spin 0.7s linear infinite;display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.success{display:none;text-align:center;padding:3.5rem 2rem;background:#fff;border-radius:20px;border:1px solid #e2e8f0}
+.success-icon{width:68px;height:68px;margin:0 auto 1.5rem;background:#f0fdf4;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid #bbf7d0}
+.success h2{font-size:22px;font-weight:700;color:#0f172a;margin-bottom:8px}
+.success p{font-size:14px;color:#64748b;margin-bottom:2rem;line-height:1.7}
+.reset-btn{padding:11px 28px;background:#f0f9ff;color:#0284c7;border:1.5px solid #bae6fd;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif}
+.reset-btn:hover{background:#e0f2fe}
+.error-msg{display:none;background:#fff1f2;color:#be123c;border:1px solid #fecdd3;border-radius:10px;padding:10px 14px;font-size:13px;margin-top:10px;text-align:center;font-weight:500}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="lang-bar">
+    <button class="lang-btn active" data-lang="ar">العربية</button>
+    <button class="lang-btn" data-lang="en">English</button>
+    <button class="lang-btn" data-lang="ur">اردو</button>
+    <button class="lang-btn" data-lang="fil">Filipino</button>
+  </div>
+  <div class="header">
+    <div class="header-icon">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+    </div>
+    <h1 id="hdr-title"></h1>
+    <p id="hdr-sub"></p>
+    <span class="badge">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      <span id="hdr-badge"></span>
+    </span>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-top"><span id="prog-txt">0 / 7</span><span id="prog-pct">0%</span></div>
+    <div class="progress-bar"><div class="progress-fill" id="prog"></div></div>
+  </div>
+  <div id="form-body"></div>
+  <div class="success" id="success-screen">
+    <div class="success-icon">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+    </div>
+    <h2 id="suc-title"></h2>
+    <p id="suc-sub"></p>
+    <button class="reset-btn" id="reset-btn"></button>
+  </div>
+</div>
+<script>
+const SCRIPT_URL='https://script.google.com/macros/s/AKfycbwe103PcrikyhwDpp3NB2DSxacZqC7c3nsKbIu0W1Aj_0mNQRdtlIu7WfiZdoaLRTcxdw/exec';
+const T={
+  ar:{dir:'rtl',title:'تقييم الموظف للمدير',sub:'يُرجى تقييم مديرك بصدق وموضوعية. إجاباتك مجهولة وتساعد في تحسين بيئة العمل.',badge:'مجهول الهوية تماماً',infoTitle:'معلومات التقييم',managerLbl:'اسم المدير',branchLbl:'الفرع',low:'ضعيف جداً',high:'ممتاز',submit:'إرسال التقييم',sending:'جاري الإرسال...',sucTitle:'شكراً على تقييمك',sucSub:'تم إرسال تقييمك بنجاح. مساهمتك تساعد في تطوير بيئة عمل أفضل للجميع.',resetBtn:'إرسال تقييم جديد',errorMsg:'حدث خطأ، حاول مرة أخرى.',
+  optTitle:'أسئلة إضافية',optBadge:'اختياري',optSub:'إجاباتك على هذه الأسئلة تساعد في تطوير الإدارة بشكل أعمق.',
+  q1:'ما أبرز نقاط قوة المدير؟',q2:'ما الذي يمكن تحسينه؟',q3:'اقتراحات لتطوير الإدارة',
+  q1ph:'اكتب هنا...',q2ph:'اكتب هنا...',q3ph:'اكتب هنا...',
+  criteria:[
+    {key:'communication',title:'التواصل والتفاهم',desc:'مدى وضوح تواصل المدير مع الموظفين وأسلوبه في الاستماع والحوار'},
+    {key:'support',title:'الدعم والتطوير',desc:'مدى اهتمام المدير بتطوير الموظفين ودعمهم في تجاوز التحديات'},
+    {key:'fairness',title:'العدالة والموضوعية',desc:'مدى معاملة المدير لجميع الموظفين بإنصاف وموضوعية دون تحيز'},
+    {key:'leadership',title:'القيادة واتخاذ القرار',desc:'كفاءة المدير في قيادة الفريق واتخاذ قرارات صحيحة وفي الوقت المناسب'},
+    {key:'motivation',title:'التحفيز والتقدير',desc:'مدى تحفيز المدير للموظفين والاعتراف بجهودهم ومنجزاتهم'},
+    {key:'clarity',title:'وضوح التعليمات والأهداف',desc:'مدى وضوح المدير في تحديد المهام والأهداف وتوقعات الأداء'},
+    {key:'availability',title:'الإتاحة والاستجابة',desc:'مدى توافر المدير للرد على الاستفسارات ومعالجة المشكلات بسرعة'},
+  ]},
+  en:{dir:'ltr',title:'Employee Upward Review',sub:'Please rate your manager honestly. Your answers are anonymous and help improve the workplace.',badge:'Completely Anonymous',infoTitle:'Review Information',managerLbl:'Manager Name',branchLbl:'Branch',low:'Very Poor',high:'Excellent',submit:'Submit Review',sending:'Submitting...',sucTitle:'Thank you for your feedback',sucSub:'Your review was submitted successfully. Your contribution helps build a better workplace for everyone.',resetBtn:'Submit Another Review',errorMsg:'Submission failed, please try again.',
+  optTitle:'Additional Questions',optBadge:'Optional',optSub:'Your answers help develop management on a deeper level.',
+  q1:"What are the manager's key strengths?",q2:'What can be improved?',q3:'Suggestions for management development',
+  q1ph:'Write here...',q2ph:'Write here...',q3ph:'Write here...',
+  criteria:[
+    {key:'communication',title:'Communication',desc:'How clearly the manager communicates with employees and listens to their concerns'},
+    {key:'support',title:'Support & Development',desc:'How well the manager supports employee growth and helps overcome challenges'},
+    {key:'fairness',title:'Fairness & Objectivity',desc:'How fairly and impartially the manager treats all team members'},
+    {key:'leadership',title:'Leadership & Decision-Making',desc:'How effectively the manager leads the team and makes timely, sound decisions'},
+    {key:'motivation',title:'Motivation & Recognition',desc:'How well the manager motivates employees and acknowledges their efforts'},
+    {key:'clarity',title:'Clarity of Instructions & Goals',desc:'How clearly the manager defines tasks, goals, and performance expectations'},
+    {key:'availability',title:'Availability & Responsiveness',desc:'How accessible the manager is to answer questions and resolve issues promptly'},
+  ]},
+  ur:{dir:'rtl',title:'ملازم کی مینیجر کو تشخیص',sub:'براہ کرم اپنے مینیجر کا ایمانداری سے جائزہ لیں۔ آپ کے جوابات گمنام ہیں۔',badge:'مکمل طور پر گمنام',infoTitle:'تشخیص کی معلومات',managerLbl:'مینیجر کا نام',branchLbl:'برانچ',low:'بہت کمزور',high:'بہترین',submit:'جائزہ جمع کریں',sending:'بھیجا جا رہا ہے...',sucTitle:'آپ کی رائے کا شکریہ',sucSub:'آپ کا جائزہ کامیابی سے جمع ہو گیا۔',resetBtn:'نیا جائزہ',errorMsg:'خرابی ہوئی، دوبارہ کوشش کریں۔',
+  optTitle:'اضافی سوالات',optBadge:'اختیاری',optSub:'آپ کے جوابات انتظامیہ کی ترقی میں گہرائی سے مدد کریں گے۔',
+  q1:'مینیجر کی نمایاں خوبیاں کیا ہیں؟',q2:'کیا بہتر کیا جا سکتا ہے؟',q3:'انتظامیہ کی ترقی کے لیے تجاویز',
+  q1ph:'یہاں لکھیں...',q2ph:'یہاں لکھیں...',q3ph:'یہاں لکھیں...',
+  criteria:[
+    {key:'communication',title:'رابطہ اور تفہیم',desc:'مینیجر ملازمین سے کس حد تک واضح طور پر بات چیت کرتا ہے'},
+    {key:'support',title:'سپورٹ اور ترقی',desc:'مینیجر ملازمین کی ترقی میں کتنی دلچسپی رکھتا ہے'},
+    {key:'fairness',title:'انصاف اور غیر جانبداری',desc:'مینیجر تمام ملازمین کے ساتھ منصفانہ سلوک کرتا ہے'},
+    {key:'leadership',title:'قیادت اور فیصلہ سازی',desc:'مینیجر ٹیم کی قیادت اور بروقت فیصلے میں کتنا موثر ہے'},
+    {key:'motivation',title:'حوصلہ افزائی',desc:'مینیجر ملازمین کو حوصلہ دیتا ہے اور کوششوں کو تسلیم کرتا ہے'},
+    {key:'clarity',title:'اہداف کی وضاحت',desc:'مینیجر کام اور اہداف واضح طور پر بیان کرتا ہے'},
+    {key:'availability',title:'دستیابی',desc:'مینیجر سوالات کے لیے کتنا دستیاب ہے'},
+  ]},
+  fil:{dir:'ltr',title:'Pagsusuri ng Empleyado sa Tagapamahala',sub:'Mangyaring suriin ang inyong tagapamahala nang tapat. Ang inyong mga sagot ay anonymous.',badge:'Ganap na Anonymous',infoTitle:'Impormasyon ng Pagsusuri',managerLbl:'Pangalan ng Tagapamahala',branchLbl:'Sangay',low:'Napakahina',high:'Napakahusay',submit:'Isumite ang Pagsusuri',sending:'Isinusumite...',sucTitle:'Salamat sa inyong feedback',sucSub:'Matagumpay na naisumite ang inyong pagsusuri.',resetBtn:'Bagong Pagsusuri',errorMsg:'May error, subukan muli.',
+  optTitle:'Karagdagang mga Tanong',optBadge:'Opsyonal',optSub:'Ang inyong mga sagot ay tumutulong sa pagpapaunlad ng pamamahala.',
+  q1:'Ano ang mga pangunahing kalakasan ng tagapamahala?',q2:'Ano ang maaaring mapabuti?',q3:'Mga mungkahi para sa pagpapaunlad ng pamamahala',
+  q1ph:'Isulat dito...',q2ph:'Isulat dito...',q3ph:'Isulat dito...',
+  criteria:[
+    {key:'communication',title:'Komunikasyon',desc:'Kung gaano kalinaw ang komunikasyon ng tagapamahala sa mga empleyado'},
+    {key:'support',title:'Suporta at Pag-unlad',desc:'Kung gaano kalaki ang interes ng tagapamahala sa pag-unlad ng empleyado'},
+    {key:'fairness',title:'Katarungan',desc:'Kung gaano patas ang pagtrato ng tagapamahala sa lahat'},
+    {key:'leadership',title:'Pamumuno',desc:'Kung gaano epektibo ang tagapamahala sa pamumuno at paggawa ng desisyon'},
+    {key:'motivation',title:'Motibasyon',desc:'Kung gaano nagbibigay-motibasyon ang tagapamahala sa mga empleyado'},
+    {key:'clarity',title:'Kalinawan ng Layunin',desc:'Kung gaano kalinaw ang pagtukoy ng mga gawain at layunin'},
+    {key:'availability',title:'Pagkakaroon',desc:'Kung gaano accessible ang tagapamahala para sagutin ang mga tanong'},
+  ]}
+};
+let lang='ar';
+const scores={};
+function getPrev(){const m=document.getElementById('f-manager');const b=document.getElementById('f-branch');return{manager:m?m.value:'',branch:b?b.value:''};}
+function updateProgress(){
+  const done=Object.keys(scores).length;
+  const pct=Math.round(done/7*100);
+  document.getElementById('prog').style.width=pct+'%';
+  document.getElementById('prog-txt').textContent=done+' / 7';
+  document.getElementById('prog-pct').textContent=pct+'%';
+  const sub=document.getElementById('sub-btn');
+  if(sub)sub.disabled=done<7;
+}
+function renderForm(){
+  const t=T[lang];
+  document.body.dir=t.dir;
+  document.getElementById('hdr-title').textContent=t.title;
+  document.getElementById('hdr-sub').textContent=t.sub;
+  document.getElementById('hdr-badge').textContent=t.badge;
+  const prev=getPrev();
+  let html=`<div class="info-section">
+    <div class="info-section-title">${t.infoTitle}</div>
+    <div class="info-grid">
+      <div><label class="field-label" for="f-manager">${t.managerLbl}</label><input class="field-input" id="f-manager" type="text" value="${prev.manager}" autocomplete="off"></div>
+      <div><label class="field-label" for="f-branch">${t.branchLbl}</label><input class="field-input" id="f-branch" type="text" value="${prev.branch}" autocomplete="off"></div>
+    </div>
+  </div>`;
+  t.criteria.forEach((c,i)=>{
+    const done=scores[c.key]?'done':'';
+    const doneNum=scores[c.key]?'done-num':'';
+    let btns='';
+    for(let n=1;n<=10;n++){const sel=scores[c.key]===n?' sel':'';btns+=`<button class="scale-btn${sel}" data-key="${c.key}" data-val="${n}">${n}</button>`;}
+    html+=`<div class="section ${done}" data-key="${c.key}">
+      <div class="section-header"><div class="section-num ${doneNum}">${scores[c.key]||i+1}</div><div class="section-title">${c.title}</div></div>
+      <div class="section-desc">${c.desc}</div>
+      <div class="scale-wrap">${btns}</div>
+      <div class="scale-ends"><span>${t.low}</span><span>${t.high}</span></div>
+    </div>`;
+  });
+  html+=`<div class="optional-section">
+    <div class="opt-header">
+      <span class="opt-badge">${t.optBadge}</span>
+      <span class="opt-title">${t.optTitle}</span>
+    </div>
+    <div class="opt-sub">${t.optSub}</div>
+    <div class="q-group"><label class="q-label" for="oq1">${t.q1}</label><textarea class="q-textarea" id="oq1" placeholder="${t.q1ph}"></textarea></div>
+    <div class="q-group"><label class="q-label" for="oq2">${t.q2}</label><textarea class="q-textarea" id="oq2" placeholder="${t.q2ph}"></textarea></div>
+    <div class="q-group"><label class="q-label" for="oq3">${t.q3}</label><textarea class="q-textarea" id="oq3" placeholder="${t.q3ph}"></textarea></div>
+  </div>
+  <div class="error-msg" id="err-msg"></div>
+  <button class="submit-btn" id="sub-btn" disabled>
+    <div class="spinner" id="spinner"></div>
+    <span id="sub-txt">${t.submit}</span>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" id="send-icon"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+  </button>`;
+  document.getElementById('form-body').innerHTML=html;
+  updateProgress();
+  document.querySelectorAll('.scale-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const key=btn.getAttribute('data-key');
+      scores[key]=parseInt(btn.getAttribute('data-val'));
+      document.querySelectorAll('.scale-btn[data-key="'+key+'"]').forEach(b=>b.classList.remove('sel'));
+      btn.classList.add('sel');
+      const sec=document.querySelector('.section[data-key="'+key+'"]');
+      if(sec){sec.classList.add('done');const num=sec.querySelector('.section-num');if(num){num.classList.add('done-num');num.textContent=scores[key];}}
+      updateProgress();
+    });
+  });
+  document.getElementById('sub-btn').addEventListener('click',async()=>{
+    const t=T[lang];
+    const m=document.getElementById('f-manager').value.trim()||'—';
+    const b=document.getElementById('f-branch').value.trim()||'—';
+    const avg=parseFloat((Object.values(scores).reduce((a,v)=>a+v,0)/7).toFixed(1));
+    const q1=document.getElementById('oq1').value.trim()||'';
+    const q2=document.getElementById('oq2').value.trim()||'';
+    const q3=document.getElementById('oq3').value.trim()||'';
+    const btn=document.getElementById('sub-btn');
+    const spinner=document.getElementById('spinner');
+    const txt=document.getElementById('sub-txt');
+    const icon=document.getElementById('send-icon');
+    const err=document.getElementById('err-msg');
+    btn.disabled=true;spinner.style.display='block';txt.textContent=t.sending;icon.style.display='none';err.style.display='none';
+    try{
+      await fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify({manager:m,branch:b,scores:{...scores},avg,lang,q1,q2,q3})});
+      Object.keys(scores).forEach(k=>delete scores[k]);
+      document.getElementById('form-body').style.display='none';
+      document.querySelector('.header').style.display='none';
+      document.querySelector('.progress-wrap').style.display='none';
+      document.querySelector('.lang-bar').style.display='none';
+      const s=document.getElementById('success-screen');s.style.display='block';
+      document.getElementById('suc-title').textContent=t.sucTitle;
+      document.getElementById('suc-sub').textContent=t.sucSub;
+      document.getElementById('reset-btn').textContent=t.resetBtn;
+    }catch(e){
+      spinner.style.display='none';txt.textContent=t.submit;icon.style.display='block';btn.disabled=false;
+      err.textContent=t.errorMsg;err.style.display='block';
+    }
+  });
+}
+document.getElementById('reset-btn').addEventListener('click',()=>{
+  document.getElementById('success-screen').style.display='none';
+  document.getElementById('form-body').style.display='block';
+  document.querySelector('.header').style.display='block';
+  document.querySelector('.progress-wrap').style.display='block';
+  document.querySelector('.lang-bar').style.display='flex';
+  renderForm();
+});
+document.querySelectorAll('.lang-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    lang=btn.getAttribute('data-lang');
+    document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    renderForm();
+  });
+});
+renderForm();
+</script>
+</body>
+</html>
